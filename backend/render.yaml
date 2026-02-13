@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bloodbuddy-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: DATABASE_NAME
+        value: bloodbuddy
+      - key: PYTHON_VERSION
+        value: 3.11.0
